@@ -4,6 +4,23 @@ All notable changes, new features, and bug fixes for ArtBot across every release
 
 ---
 
+## [v1.0.57] - 2026-12-01
+### 🛡️ Full Discord Mod Suite, Server Logs, Protection & Web Dashboard Bridge
+- **Moderation & Case Engine (`src/data/mod-db.ts`, `src/services/moderation-service.ts`):**
+  - Added disk-persisted per-guild moderation settings, 6-character Case IDs, reports, appeals, staff applications, audit logs, channel locks, prohibited images, staff records, custom commands, giveaways, and reminders (`data/mod-data.json`) with atomic writes and mirror sync.
+  - Added duration parsing, template variable rendering, predefined reason alias expansion, role/team-based permission delegation with strict admin locks (`/serverpurge`, `/lockdown`, `/unlockdown`), advisory escalation suggestions, re-punish confirmations, and timed unban/unmute expiry ticks.
+- **25 Slash Commands & 8 Right-Click Context Menus (`src/commands/`, `src/commands/context-menus.ts`, `src/commands-list.ts`, `src/deploy-commands.ts`):**
+  - Added `/warn`, `/warnings`, `/kick`, `/mute`, `/unmute`, `/unban`, `/note`, `/purge`, `/serverpurge`, `/cases`, `/case`, `/addproof`, `/userinfo`, `/report`, `/appeal`, `/lock`, `/unlock`, `/lockdown`, `/unlockdown`, `/staff`, `/tag`, `/giveaway`, `/remindme`, `/reminders`, and upgraded `/ban` (`ban.ts`, keeping stealth `!cb ban` prefix support).
+  - Added 5 Message Context Menus (`Warn Author`, `Mute Author`, `Kick Author`, `Ban Author`, `Report Message`) and 3 User Context Menus (`View Warnings`, `View Cases`, `View User Info`).
+- **Protection, AutoMod & Join Gate (`src/services/protection-service.ts`):**
+  - Added honeypot trap channels, Discord token-leak filter (deletes leaks immediately without storing raw tokens), invite link filter with allowlist, PNG dHash + byteHash/sha256 prohibited image detection, Join Gate screening (`accountAge`, `noAvatar`, `advertisingName`, `suspiciousAccount`, `usernameFilter`, `botAdditions`, `unverifiedBots`), channel locks, and server-wide lockdowns.
+- **Passive Server Logs, Staff Analytics & Utilities (`src/services/server-logs-service.ts`, `src/services/staff-tracking-service.ts`, `src/services/utility-service.ts`):**
+  - Added 19 passive server log event listeners with audit-log executor enrichment.
+  - Added Ticket Participation Points (largest-remainder distribution) wired into `src/utils/tickets.ts`, `src/commands/ticket.ts`, and `src/services/link-service.ts`, plus voice/message/mod-action tracking, tier comparison medians, promotion candidates, and UTC coverage gaps.
+  - Added custom prefixed commands, interactive button giveaways, and scheduled reminders, plus internal HTTP bridge routes `/api/internal/mod/*` in `src/services/mod-bridge-routes.ts` and `src/services/poker-bridge.ts`.
+
+---
+
 ## [v1.0.56] - 2026-11-22
 ### 📝 Restart-Safe `#link-*` Application Interviews & Ticket Reliability Fixes
 - **Disk-Persisted `#link-*` Application Interviews (`src/data/database.ts`, `src/services/link-service.ts`, `src/index.ts`):**
